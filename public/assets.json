@@ -1,0 +1,309 @@
+{
+ "version": "apex-v1.23.3",
+ "assets": [
+  {
+   "url": "./index.html",
+   "size": 1800000
+  },
+  {
+   "url": "./audio/LICENCE.md",
+   "size": 1393
+  },
+  {
+   "url": "./audio/track1.mp3",
+   "size": 7680431
+  },
+  {
+   "url": "./audio/track2.mp3",
+   "size": 1358284
+  },
+  {
+   "url": "./audio/track3.mp3",
+   "size": 1295630
+  },
+  {
+   "url": "./audio/track4.mp3",
+   "size": 714127
+  },
+  {
+   "url": "./audio/track5.mp3",
+   "size": 2430431
+  },
+  {
+   "url": "./audio/track6.mp3",
+   "size": 7685760
+  },
+  {
+   "url": "./audio/track7.mp3",
+   "size": 1276028
+  },
+  {
+   "url": "./audio/track8.mp3",
+   "size": 1349089
+  },
+  {
+   "url": "./fonts/barlow-condensed-700i.woff2",
+   "size": 23796
+  },
+  {
+   "url": "./fonts/barlow-condensed-900i.woff2",
+   "size": 23212
+  },
+  {
+   "url": "./fonts/dm-mono-400.woff2",
+   "size": 14820
+  },
+  {
+   "url": "./fonts/dm-mono-500.woff2",
+   "size": 14988
+  },
+  {
+   "url": "./fonts/manrope-400.woff2",
+   "size": 14404
+  },
+  {
+   "url": "./fonts/manrope-700.woff2",
+   "size": 14456
+  },
+  {
+   "url": "./fonts/orbitron-700.woff2",
+   "size": 6528
+  },
+  {
+   "url": "./fonts/orbitron-900.woff2",
+   "size": 6400
+  },
+  {
+   "url": "./fonts/rajdhani-500.woff2",
+   "size": 15084
+  },
+  {
+   "url": "./fonts/rajdhani-600.woff2",
+   "size": 15732
+  },
+  {
+   "url": "./fonts/rajdhani-700.woff2",
+   "size": 15688
+  },
+  {
+   "url": "./icons/alternatives/comparaison-A-B-C.png",
+   "size": 351809
+  },
+  {
+   "url": "./icons/alternatives/variante-A-bleu.png",
+   "size": 165001
+  },
+  {
+   "url": "./icons/alternatives/variante-B-clair-appliquee.png",
+   "size": 128158
+  },
+  {
+   "url": "./icons/alternatives/variante-C-carbone.png",
+   "size": 146882
+  },
+  {
+   "url": "./icons/apple-touch-icon.png",
+   "size": 55870
+  },
+  {
+   "url": "./icons/favicon-32.png",
+   "size": 2778
+  },
+  {
+   "url": "./icons/favicon.png",
+   "size": 2778
+  },
+  {
+   "url": "./icons/icon-144.png",
+   "size": 38527
+  },
+  {
+   "url": "./icons/icon-192.png",
+   "size": 62852
+  },
+  {
+   "url": "./icons/icon-256.png",
+   "size": 103870
+  },
+  {
+   "url": "./icons/icon-384.png",
+   "size": 213319
+  },
+  {
+   "url": "./icons/icon-48.png",
+   "size": 5608
+  },
+  {
+   "url": "./icons/icon-512.png",
+   "size": 361868
+  },
+  {
+   "url": "./icons/icon-72.png",
+   "size": 11483
+  },
+  {
+   "url": "./icons/icon-96.png",
+   "size": 19170
+  },
+  {
+   "url": "./icons/logo.svg",
+   "size": 1736
+  },
+  {
+   "url": "./icons/maskable-192.png",
+   "size": 42040
+  },
+  {
+   "url": "./icons/maskable-512.png",
+   "size": 233356
+  },
+  {
+   "url": "./manifest.webmanifest",
+   "size": 835
+  },
+  {
+   "url": "./models/cars/black-sports-car.glb",
+   "size": 1289540
+  },
+  {
+   "url": "./models/cars/bmw-m6-gt3.glb",
+   "size": 2200180
+  },
+  {
+   "url": "./models/cars/cadillac-cts-v.glb",
+   "size": 2287772
+  },
+  {
+   "url": "./models/cars/camaro-ss.glb",
+   "size": 2059864
+  },
+  {
+   "url": "./models/cars/cartoon-sports-car.glb",
+   "size": 1791092
+  },
+  {
+   "url": "./models/cars/cyberpunk.glb",
+   "size": 576376
+  },
+  {
+   "url": "./models/cars/gray-sports-car.glb",
+   "size": 1834184
+  },
+  {
+   "url": "./models/cars/hoonicorn.glb",
+   "size": 5643700
+  },
+  {
+   "url": "./models/cars/hw13.glb",
+   "size": 1226260
+  },
+  {
+   "url": "./models/cars/jaguar-xj220.glb",
+   "size": 2286364
+  },
+  {
+   "url": "./models/cars/jiotto-caspita.glb",
+   "size": 2280324
+  },
+  {
+   "url": "./models/cars/LICENCE.md",
+   "size": 1590
+  },
+  {
+   "url": "./models/cars/low-poly-rally-car.glb",
+   "size": 1931680
+  },
+  {
+   "url": "./models/cars/mazda-mx5.glb",
+   "size": 1138904
+  },
+  {
+   "url": "./models/cars/mclaren-f1.glb",
+   "size": 1739296
+  },
+  {
+   "url": "./models/cars/porsche-918-rsr.glb",
+   "size": 1691720
+  },
+  {
+   "url": "./models/cars/porsche-992-gt3-r.glb",
+   "size": 3782728
+  },
+  {
+   "url": "./models/cars/purple-sports-car.glb",
+   "size": 1873868
+  },
+  {
+   "url": "./models/cars/race-car-01.glb",
+   "size": 2705044
+  },
+  {
+   "url": "./models/cars/white-sports-car.glb",
+   "size": 1770180
+  },
+  {
+   "url": "./models/cars/yellow-sports-car.glb",
+   "size": 1929232
+  },
+  {
+   "url": "./models/tracks/burnout-bushido-peak.glb",
+   "size": 25276312
+  },
+  {
+   "url": "./models/tracks/burnout-silver-lake.glb",
+   "size": 18888000
+  },
+  {
+   "url": "./models/tracks/hot-wheels-world-race.glb",
+   "size": 11686008
+  },
+  {
+   "url": "./models/tracks/mushroom-city.glb",
+   "size": 1603312
+  },
+  {
+   "url": "./models/tracks/rio-de-janeiro.glb",
+   "size": 11055028
+  },
+  {
+   "url": "./models/tracks/snowy-mountain-road.glb",
+   "size": 16219004
+  },
+  {
+   "url": "./textures/facade-city.jpg",
+   "size": 625160
+  },
+  {
+   "url": "./textures/ground-city.jpg",
+   "size": 926197
+  },
+  {
+   "url": "./textures/ground-coast.jpg",
+   "size": 1036502
+  },
+  {
+   "url": "./textures/ground-desert.jpg",
+   "size": 490916
+  },
+  {
+   "url": "./textures/ground-forest.jpg",
+   "size": 1000751
+  },
+  {
+   "url": "./textures/ground-mountain.jpg",
+   "size": 599629
+  },
+  {
+   "url": "./textures/ground-snow.jpg",
+   "size": 325497
+  },
+  {
+   "url": "./textures/LICENCE.md",
+   "size": 614
+  },
+  {
+   "url": "./video/intro.mp4",
+   "size": 16300343
+  }
+ ]
+}

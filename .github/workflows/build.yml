@@ -1,0 +1,72 @@
+# Compile automatiquement l'installateur Windows (.exe) et l'APK Android (.apk)
+# à chaque push sur main, à chaque tag « v* » et à la demande (onglet Actions).
+# Les fichiers sont téléchargeables dans « Artifacts » ; les tags créent une Release.
+name: Build APEX Track Day
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: apex-web, path: dist }
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm run build
+      - run: npm --prefix desktop install
+      - run: npm --prefix desktop run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-windows
+          path: desktop/release/*.exe
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: desktop/release/*.exe
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install
+      - run: npm run build
+      - run: npx cap add android
+      # jeu en mode paysage, plein écran
+      - run: sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
+      # icônes et écran de démarrage (si l'outil échoue, on garde les icônes par défaut)
+      - run: npx capacitor-assets generate --android --iconBackgroundColor '#0a0e14' --splashBackgroundColor '#0a0e14'
+        continue-on-error: true
+      - run: npx cap sync android
+      - run: ./gradlew assembleDebug
+        working-directory: android
+      - run: mv android/app/build/outputs/apk/debug/app-debug.apk APEX-Track-Day-android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: apex-android, path: APEX-Track-Day-android.apk }
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: APEX-Track-Day-android.apk
