@@ -1,0 +1,36 @@
+{
+  "name": "apex-track-day-desktop",
+  "version": "1.1.0",
+  "description": "APEX OVERDRIVE — application Windows (Electron)",
+  "author": "APEX Motorsport",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "prepare-app": "node scripts/copy-dist.cjs",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.apex.trackday",
+    "productName": "APEX Overdrive",
+    "copyright": "APEX Motorsport",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.cjs", "app/**/*", "build/icon.png"],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "APEX Overdrive"
+    },
+    "artifactName": "APEX-Overdrive-${version}-${arch}.${ext}"
+  }
+}
