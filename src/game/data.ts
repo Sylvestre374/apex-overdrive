@@ -16,25 +16,18 @@ export const CAR_MODELS: Record<string, string> = {
   rally: "./models/cars/low-poly-rally-car.glb",
   orange: "./models/cars/camaro-ss.glb",
   purple: "./models/cars/purple-sports-car.glb",
-  red: "./models/cars/porsche-911-gt3.glb",
-  silver: "./models/cars/lamborghini-aventador-svj.glb",
-  concept: "./models/cars/lamborghini-terzo-millennio.glb",
   supercar: "./models/cars/porsche-918-rsr.glb",
   white: "./models/cars/white-sports-car.glb",
   yellow: "./models/cars/yellow-sports-car.glb",
-  vintage: "./models/cars/vintage-sport-car.glb",
-  ss6: "./models/cars/camaro-s6.glb",
   race01: "./models/cars/race-car-01.glb",
   caspita: "./models/cars/jiotto-caspita.glb",
   gt3r: "./models/cars/porsche-992-gt3-r.glb",
   mclaren: "./models/cars/mclaren-f1.glb",
   mx5: "./models/cars/mazda-mx5.glb",
-  gt86: "./models/cars/gt86.glb",
   hw13: "./models/cars/hw13.glb",
   xj220: "./models/cars/jaguar-xj220.glb",
   cyberpunk: "./models/cars/cyberpunk.glb",
   hoonicorn: "./models/cars/hoonicorn.glb",
-  luxury: "./models/cars/luxury-concept.glb",
 };
 
 export const RIVAL_MODELS = ["black", "red", "cartoon", "white", "yellow", "gray", "purple", "supercar", "blue", "gtrace", "orange", "rally", "silver", "concept", "vintage", "ss6", "race01", "caspita", "gt3r", "mclaren", "mx5", "gt86", "hw13", "xj220", "cyberpunk", "hoonicorn", "luxury"] as const;
@@ -71,7 +64,7 @@ export const CARS: CarDef[] = [
     desc: "Roadster de course léger comme une plume. Il vire à plat, sans jamais surprendre.",
   },
   {
-    id: "veloce", name: "VELOCE S2", style: "gt", model: "red", price: 3000, unlockLevel: 20,
+    id: "veloce", name: "VELOCE S2", style: "gt", model: "gt3r", price: 3000, unlockLevel: 20,
     topSpeed: 79, accel: 1.1, grip: 1.06,
     paint: 0xb01218, paintCss: "#d4262c", stripe: 0xf2f0e6, number: "22",
     desc: "GT moderne, châssis affûté, freins mordants.",
@@ -83,7 +76,7 @@ export const CARS: CarDef[] = [
     desc: "Coupé compact des années 80, bicolore. Légère, joueuse, faite pour glisser.",
   },
   {
-    id: "gt86", name: "GT-86 DRIFT", style: "drift80", model: "gt86", price: 7200, unlockLevel: 34,
+    id: "gt86", name: "GT-86 DRIFT", style: "drift80", model: "hoonicorn", price: 7200, unlockLevel: 34,
     topSpeed: 79, accel: 1.1, grip: 1.12,
     paint: 0xc01018, paintCss: "#d4262c", stripe: 0xf2f0e6, number: "86",
     desc: "Coupé rouge au moteur boxer posé en avant. Né pour glisser proprement.",
@@ -143,7 +136,7 @@ export const CARS: CarDef[] = [
     desc: "Jaguar du record. V6 biturbo, pointe de flèche, intérieur cuir vert.",
   },
   {
-    id: "v10", name: "HYPER V10", style: "gt", model: "silver", price: 22500, unlockLevel: 70,
+    id: "v10", name: "HYPER V10", style: "gt", model: "race01", price: 22500, unlockLevel: 70,
     topSpeed: 90, accel: 1.3, grip: 1.2,
     paint: 0x101418, paintCss: "#101418", stripe: 0x2fae76, number: "10",
     desc: "Supercar hurlante. Le haut du panier, presque.",
@@ -161,19 +154,19 @@ export const CARS: CarDef[] = [
     desc: "Hypercar des rues de nuit. Carbone noir mat, phares néon, silence de turbine.",
   },
   {
-    id: "or65", name: "LÉGENDE 65 OR", style: "coupe65", model: "concept", price: 32500, unlockLevel: 86,
+    id: "or65", name: "LÉGENDE 65 OR", style: "coupe65", model: "camaro-ss", price: 32500, unlockLevel: 86,
     topSpeed: 95, accel: 1.4, grip: 1.3,
     paint: 0x141416, paintCss: "#141416", stripe: 0xffc02e, number: "65",
     desc: "La GT-65 ultime. Carbone, or, et rien d'autre.",
   },
   {
-    id: "vintage", name: "VINTAGE GT", style: "classic", model: "vintage", price: 36000, unlockLevel: 88,
+    id: "vintage", name: "VINTAGE GT", style: "classic", model: "mx5", price: 36000, unlockLevel: 88,
     topSpeed: 96, accel: 1.4, grip: 1.3,
     paint: 0x1e4d2b, paintCss: "#256037", stripe: 0xf2e9d8, number: "27",
     desc: "Sportive d'époque en vert racing, cuir et chrome. Élégance qui pique.",
   },
   {
-    id: "ss6", name: "MUSCLE SS-6", style: "drift80", model: "ss6", price: 38000, unlockLevel: 90,
+    id: "ss6", name: "MUSCLE SS-6", style: "drift80", model: "camaro-ss", price: 38000, unlockLevel: 90,
     topSpeed: 96, accel: 1.42, grip: 1.28,
     paint: 0xe05a1e, paintCss: "#e8621e", stripe: 0x15171a, number: "06",
     desc: "Muscle-car de course : gros V8, poison en courbe, volutes en sortie.",
@@ -209,7 +202,7 @@ export const CARS: CarDef[] = [
     desc: "Le Graal. V12 central, poste trois places, la plus rapide de sa décennie.",
   },
   {
-    id: "luxury", name: "AURA CONCEPT", style: "gt", model: "luxury", price: 58000, unlockLevel: 99,
+    id: "luxury", name: "AURA CONCEPT", style: "gt", model: "mclaren", price: 58000, unlockLevel: 99,
     topSpeed: 101, accel: 1.48, grip: 1.36,
     paint: 0xc8ccd2, paintCss: "#c8ccd2", stripe: null, number: "01",
     desc: "Le concept ultime. Barre LED pleine largeur, carène d'argent, rien à prouver.",
@@ -356,9 +349,7 @@ export const TRACKS: TrackDef[] = [
 ];
 
 /* ------------------------- circuits réels (invités) -------------------------
- * 9 circuits à la géométrie réelle (7 avec GLB optimisé dans public/models/tracks/,
- * Spa et Catalogne tracés procéduralement d'après la géométrie réelle),
- * insérés dans la carrière aux niveaux 14, 28, 42, 56, 70, 84, 92, 95 et 98.
+ * Les 6 circuits GLB servent toute la carrière (rotation).
  * pts = ligne de course tracée sur le mesh (mêmes coordonnées que le GLB, y=0 plat). */
 
 export const REAL_TRACKS: TrackDef[] = [
@@ -411,36 +402,8 @@ export const REAL_TRACKS: TrackDef[] = [
     minRadius: 8.5,
     autoStart: true,
   },
-  {
-    id: "spa", name: "SPA-FRANCORCHAMPS", style: "CIRCUIT", difficulty: 5, theme: DAY, env: "forest", scale: 1,
-    pts: [[896.2,-884.8],[924.4,-815.9],[937.9,-768.2],[955.4,-670],[979.8,-472],[1006.7,-354],[1012.4,-307.1],[1009.2,-259.8],[977.1,-110.3],[963.3,155.8],[950.3,229.2],[930.2,301.2],[723.1,943.5],[704.8,988.4],[680.4,1026.5],[579.7,1108.1],[509.2,1198],[470.7,1220.3],[425,1230.7],[351,1234.6],[226.3,1235.1],[157.2,1224.8],[124.4,1204.5],[115.4,1190.3],[112.7,1174.8],[116.4,1159.4],[126.3,1145.7],[160.4,1126.7],[252.4,1112.5],[294,1098.2],[325.8,1070.1],[347.7,1030],[395.7,889.3],[482.4,681.9],[497.4,635.5],[503.1,589.2],[500.7,566.8],[494.3,545.3],[470.5,506.6],[435.2,475.6],[392.8,454.3],[346.7,445.1],[299.9,448.8],[232.5,475],[2.1,623.3],[-63.2,649.1],[-105.9,647.9],[-125.9,640.5],[-216.2,574.1],[-257,561.6],[-301.9,565.1],[-440.2,613.5],[-484.6,619.4],[-523.8,608.7],[-540.4,596.3],[-554.7,580],[-576.8,539.1],[-594.6,469.3],[-592.5,423.3],[-586.1,401.6],[-562.5,362.3],[-528.9,329.3],[-461.2,281.8],[-415.7,260.6],[-307.8,237.2],[-208.9,225.9],[-134.4,227.2],[39.5,242.4],[138,235.3],[185.5,222.5],[253.3,192.3],[317.4,153.9],[376.5,109.5],[409.2,74.1],[442.9,10.4],[493.9,-182],[517.3,-253],[602.8,-432],[637.2,-487.6],[630,-477.9],[625.6,-481],[637.5,-525.2],[796,-939.8],[813.5,-971.8],[822.4,-979.6],[841.4,-975.2],[862.7,-947.4]],
-    radars: [{ at: 0.2, limit: 290 }, { at: 0.35, limit: 100 }, { at: 0.85, limit: 280 }, { at: 0.95, limit: 100 }],
-    width: 7,
-    minRadius: 17,
-    autoStart: false,
-    startAt: 0.9589,
-  },
-  {
-    id: "catalunya", name: "CATALUNYA", style: "CIRCUIT", difficulty: 5, theme: DAY, env: "mountain", scale: 1,
-    pts: [[642.4,105.5],[635.7,122.7],[626.6,138.2],[614.9,151.5],[600.9,162.5],[584.8,170.8],[567.2,176.7],[529.1,182.8],[469.5,184.4],[-370.4,180.4],[-410.3,179.8],[-448.8,176.5],[-466.5,172.5],[-482.5,166.2],[-496.3,157.1],[-507.9,145.3],[-535.7,100.5],[-557.8,72.0],[-587.1,49.1],[-636.7,18.8],[-665.2,-6.0],[-676.2,-20.7],[-684.7,-36.9],[-690.1,-54.3],[-692.4,-72.3],[-691.6,-90.5],[-687.6,-108.5],[-680.8,-125.7],[-671.4,-141.8],[-659.6,-156.5],[-630.5,-181.1],[-614.0,-190.9],[-578.8,-205.5],[-560.6,-210.5],[-523.5,-216.6],[-466.0,-219.4],[-346.7,-218.5],[-308.4,-214.4],[-290.9,-209.7],[-275.4,-202.7],[-262.8,-192.9],[-253.8,-180.6],[-249.0,-166.3],[-248.6,-151.0],[-252.7,-135.5],[-260.8,-121.0],[-272.3,-108.1],[-286.5,-97.5],[-302.9,-89.2],[-339.5,-79.2],[-378.7,-75.6],[-457.8,-73.3],[-493.2,-67.1],[-507.3,-61.0],[-517.6,-52.5],[-523.1,-41.9],[-523.4,-29.8],[-518.7,-16.8],[-509.8,-3.8],[-483.0,21.0],[-433.6,53.8],[-398.5,72.1],[-361.7,86.1],[-323.3,94.7],[-284.1,98.3],[-246.3,95.9],[-229.1,91.5],[-213.8,84.4],[-200.8,74.5],[-190.2,61.7],[-181.6,46.6],[-151.2,-23.0],[-131.6,-57.2],[-85.8,-122.4],[-60.0,-151.5],[-45.6,-163.8],[-30.1,-173.9],[-13.5,-181.3],[4.2,-185.9],[22.7,-187.9],[61.1,-185.9],[119.3,-174.6],[156.2,-162.5],[173.1,-154.2],[202.9,-132.2],[241.6,-90.6],[269.3,-64.0],[300.8,-40.7],[420.2,31.2],[453.3,46.4],[468.1,50.2],[480.6,50.1],[490.0,45.8],[495.9,37.3],[497.9,25.1],[496.3,10.3],[491.4,-5.7],[483.8,-21.9],[473.8,-37.3],[424.4,-90.9],[414.8,-104.6],[408.8,-118.9],[407.2,-133.3],[410.3,-147.0],[417.9,-158.8],[429.4,-167.9],[444.0,-173.7],[460.6,-176.0],[478.6,-175.3],[516.0,-167.4],[571.5,-146.9],[604.4,-127.7],[618.1,-115.6],[629.6,-101.7],[638.4,-85.9],[644.8,-68.6],[651.1,-31.0],[651.1,48.3],[646.8,87.1],[642.4,105.5]],
-    radars: [{ at: 0.06, limit: 300 }, { at: 0.24, limit: 290 }, { at: 0.72, limit: 290 }, { at: 0.88, limit: 180 }],
-    width: 7,
-    minRadius: 15,
-    autoStart: false,
-    startAt: 0.1125,
-  },
-  {
-    id: "apexring", name: "APEX RING", style: "CIRCUIT", difficulty: 2, theme: DAY, env: "forest", scale: 1,
-    mesh: "./models/tracks/apex-ring.glb",
-    pts: [[0, -100], [100, -100], [100, 100], [-100, 100]],
-    radars: [{ at: 0.45, limit: 170 }],
-    width: 10,
-    autoStart: true,
-  },
 ];
 
-/* niveaux (0-based) de la carrière où les circuits réels remplacent les circuits générés */
-export const REAL_LEVELS = [13, 27, 41, 55, 69, 83, 91, 94, 97];
 
 /* ------------------------------ niveaux ------------------------------ */
 
@@ -455,289 +418,6 @@ export interface LevelDef {
   boss?: boolean; // niveau boss : duel contre un seul adversaire
 }
 
-/* ---- circuits générés : courbe polaire (jamais auto-sécante) + épingles + tunnels + falaises ---- */
-
-const THEMES = { DUSK, GOLDEN, OVERCAST, BLUEHOUR, DAWN, DAY };
-const SERIES_THEMES: (keyof typeof THEMES)[][] = [
-  ["DAY", "GOLDEN"], ["BLUEHOUR", "DAY"], ["DAY", "OVERCAST"], ["OVERCAST", "DAWN"], ["GOLDEN", "DAWN"],
-  ["DAY", "DUSK"], ["BLUEHOUR", "BLUEHOUR"], ["DAWN", "OVERCAST"], ["GOLDEN", "BLUEHOUR"], ["BLUEHOUR", "GOLDEN", "DAWN"],
-];
-const NAMES: Record<Env, string[]> = {
-  city: ["PORT-NEUF", "GARE NORD", "QUAI SUD", "ARSENAL", "TOUR ÉCLAIR", "MÉTROPOLE", "VIADUC", "PLACE ROUGE", "BOURSE", "DOCKS"],
-  coast: ["CAP FERRAT", "CORNICHE", "PHARE BLEU", "BAIE D'OR", "RIVAGE", "FALAISES", "ÎLE VERTE", "MARINA", "LA JETÉE", "CALANQUES"],
-  mountain: ["COL DU VENT", "GRAND TUNNEL", "PIC NOIR", "VALLÉE HAUTE", "LA CORNICHE", "GLACIER", "REFUGE", "CRÊTE", "GORGES", "COL DES ÉCLATS"],
-  desert: ["DUNES", "MESA ROUGE", "OASIS", "CANYON", "SALINES", "PISTE OCRE", "MIRAGE", "RELAIS", "CARAVANE", "ERG"],
-  forest: ["SOUS-BOIS", "CLAIRIÈRE", "SAPINIÈRE", "RIVIÈRE", "MOUSSE", "LES CHÊNES", "BRUME", "SENTIER", "CASCADE", "TOURBIÈRE"],
-};
-const ROMAN = ["", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X"];
-
-function mulberry(seed: number): () => number {
-  let a = seed | 0;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-const genCache = new Map<number, TrackDef>();
-
-type Pt = [number, number];
-type Arche = "L" | "U" | "T" | "ZIG" | "TRI" | "POLY" | "CROSS" | "OVAL" | "BLOB" | "TRAP" | "KITE" | "S" | "DIA" | "HAIR";
-const ARCHES: Arche[] = ["L", "U", "T", "ZIG", "TRI", "POLY", "CROSS", "OVAL", "BLOB", "TRAP", "KITE", "S", "DIA", "HAIR"];
-const ARCHE_LABEL: Record<Arche, string> = {
-  L: "EN L", U: "EN U", T: "EN T", ZIG: "ZIGZAG", TRI: "TRIANGLE", POLY: "POLYGONE", CROSS: "CROISÉ", OVAL: "OVALE",
-  BLOB: "SINUEUX", TRAP: "TRAPÈZE", KITE: "CERF-VOLANT", S: "EN S", DIA: "LOSANGE", HAIR: "ÉPINGLES",
-};
-
-/** Polygones simples (jamais auto-sécants) : coordonnées normalisées, mises à l'échelle ensuite. */
-function polygonFor(arch: Arche, rnd: () => number): { v: Pt[]; round: number[] } {
-  const r = (a: number, b: number) => a + (b - a) * rnd();
-  let v: Pt[];
-  let round: number[] | null = null;
-  switch (arch) {
-    case "L": {
-      const W = r(260, 340), H = r(240, 320), w2 = r(0.4, 0.6) * W, h1 = r(0.38, 0.55) * H;
-      v = [[0, 0], [W, 0], [W, h1], [w2, h1], [w2, H], [0, H]];
-      break;
-    }
-    case "U": {
-      const W = r(300, 380), H = r(240, 300), a = r(0.3, 0.4) * W, h = r(0.4, 0.6) * H;
-      v = [[0, 0], [W, 0], [W, H], [W - a, H], [W - a, h], [a, h], [a, H], [0, H]];
-      break;
-    }
-    case "T": {
-      const W = r(320, 400), H = r(260, 320), bar = r(0.34, 0.44) * H, st = r(0.3, 0.4) * W;
-      v = [[0, 0], [W, 0], [W, bar], [(W + st) / 2, bar], [(W + st) / 2, H], [(W - st) / 2, H], [(W - st) / 2, bar], [0, bar]];
-      break;
-    }
-    case "ZIG": {
-      const u = r(100, 130);
-      v = [[0, 0], [3 * u, 0], [3 * u, u * 0.95], [4.2 * u, u * 0.95], [4.2 * u, 2.2 * u], [1.1 * u, 2.2 * u], [1.1 * u, 1.25 * u], [0, 1.25 * u]];
-      break;
-    }
-    case "TRI": {
-      v = [[0, 0], [r(330, 420), r(-20, 20)], [r(120, 220), r(240, 330)]];
-      round = [0.22, 0.22, 0.22];
-      break;
-    }
-    case "POLY": {
-      const n = 5 + Math.floor(rnd() * 3);
-      const ang: number[] = [];
-      for (let i = 0; i < n; i++) ang.push(((i + rnd() * 0.5) / n) * Math.PI * 2);
-      v = ang.map((a) => { const rr = r(150, 240); return [Math.cos(a) * rr, Math.sin(a) * rr * 0.85] as Pt; });
-      break;
-    }
-    case "CROSS": {
-      const A = r(110, 140), B = r(55, 75);
-      v = [[B, A], [B, B], [A, B], [A, -B], [B, -B], [B, -A], [-B, -A], [-B, -B], [-A, -B], [-A, B], [-B, B], [-B, A]];
-      break;
-    }
-    case "OVAL": {
-      const W = r(340, 440), H = r(130, 190);
-      v = [[0, 0], [W, 0], [W, H], [0, H]];
-      round = [0.42, 0.42, 0.42, 0.42];
-      break;
-    }
-    case "TRAP": {
-      const W = r(380, 460), H = r(200, 260), t = r(0.15, 0.3) * W;
-      v = [[0, 0], [W, 0], [W - t, H], [t, H]];
-      round = [0.2, 0.2, 0.24, 0.24];
-      break;
-    }
-    case "KITE": {
-      const W = r(300, 380), H = r(300, 380);
-      v = [[0, 0], [W, H * 0.22], [W * 0.5, H], [-W * 0.35, H * 0.45]];
-      round = [0.2, 0.24, 0.2, 0.24];
-      break;
-    }
-    case "S": {
-      // double hook : deux bras opposés reliés par une traversée centrale
-      const W = r(340, 430), H = r(230, 300), a = r(0.28, 0.42) * W, h = r(0.4, 0.6) * H, d = r(0.3, 0.45) * H;
-      v = [[0, 0], [W, 0], [W, h], [a, h], [a, h + d], [W - a, h + d], [W - a, H], [0, H]];
-      break;
-    }
-    case "DIA": {
-      // losange allongé, un côté pincé pour casser la symétrie
-      const W = r(360, 460), H = r(220, 300), p = r(0.55, 0.8);
-      v = [[0, H * 0.5], [W * 0.5, H * (1 - p)], [W, H * 0.5], [W * 0.5, H * p * 0.5 + H * 0.25]];
-      round = [0.16, 0.3, 0.16, 0.3];
-      break;
-    }
-    case "HAIR": {
-      // enchaînement de deux épingles à cheveux face à face
-      const W = r(320, 400), H = r(260, 340), a = r(0.24, 0.36) * W, h1 = r(0.55, 0.7) * H, h2 = r(0.2, 0.32) * H;
-      v = [[0, 0], [W, 0], [W, h1], [W - a, h1], [W - a, h2], [a, h2], [a, h1], [0, h1]];
-      break;
-    }
-    default:
-      v = [[0, 0]];
-  }
-  if (!round) round = v.map(() => r(0.09, 0.2));
-  return { v, round };
-}
-
-function blobPoints(rnd: () => number, t: number, nHair: number, attempt: number): Pt[] {
-  const a = 1 - attempt * 0.07;
-  const R = 230 + rnd() * 50;
-  const harm = [2, 3, 4, 5, 7].map((k) => ({ k, amp: ((0.05 + 0.1 * t + rnd() * 0.06) / (k * 0.5)) * a, ph: rnd() * Math.PI * 2 }));
-  const hairs = Array.from({ length: nHair }, (_, h) => ({
-    th: ((h + 0.3 + rnd() * 0.4) / nHair) * Math.PI * 2,
-    H: R * (0.2 + 0.2 * rnd()) * (rnd() < 0.62 ? 1 : -0.7) * a,
-    sg: 0.15 - 0.045 * t - rnd() * 0.012,
-  }));
-  const pts: Pt[] = [];
-  const M = 64;
-  for (let j = 0; j < M; j++) {
-    const th = (j / M) * Math.PI * 2;
-    let rr = 1;
-    for (const h of harm) rr += h.amp * Math.cos(h.k * th + h.ph);
-    rr *= R;
-    for (const h of hairs) {
-      let d = Math.abs(th - h.th) % (Math.PI * 2);
-      if (d > Math.PI) d = Math.PI * 2 - d;
-      rr += h.H * Math.exp(-((d / h.sg) ** 2));
-    }
-    rr = Math.max(80, rr);
-    pts.push([rr * Math.cos(th), rr * Math.sin(th) * 0.72]);
-  }
-  return pts;
-}
-
-/** Chanfreine chaque sommet (plus la valeur est petite, plus le virage est serré) et ajoute des
- *  points intermédiaires légèrement courbés sur les longues lignes droites. */
-function roundPolygon(v: Pt[], round: number[], rnd: () => number, bow: number): Pt[] {
-  const out: Pt[] = [];
-  const n = v.length;
-  for (let i = 0; i < n; i++) {
-    const p = v[(i + n - 1) % n], c = v[i], q = v[(i + 1) % n];
-    const k = round[i];
-    const a: Pt = [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k];
-    const b: Pt = [c[0] + (q[0] - c[0]) * k, c[1] + (q[1] - c[1]) * k];
-    out.push(a, b);
-    // points intermédiaires sur l'arête c -> q
-    const len = Math.hypot(q[0] - c[0], q[1] - c[1]);
-    const extra = Math.floor(len / 150);
-    for (let e = 1; e <= extra; e++) {
-      const f = e / (extra + 1);
-      const nx = -(q[1] - c[1]) / len, nz = (q[0] - c[0]) / len;
-      const off = (rnd() - 0.5) * 2 * bow;
-      out.push([c[0] + (q[0] - c[0]) * f + nx * off, c[1] + (q[1] - c[1]) * f + nz * off]);
-    }
-  }
-  return out;
-}
-
-function genTrack(i: number): TrackDef {
-  const cached = genCache.get(i);
-  if (cached) return cached;
-  const si = seriesOfLevel(i);
-  const ser = SERIES[si];
-  const t = i / (TOTAL_LEVELS - 1);
-  const rnd = mulberry(1000 + i * 7919);
-  const env: Env = si === 9 ? (["mountain", "coast", "city", "desert", "forest"] as Env[])[i % 5] : ser.env;
-  const themeList = SERIES_THEMES[si];
-  const theme = THEMES[themeList[Math.floor(rnd() * themeList.length)]];
-  const difficulty = Math.max(1, Math.min(5, 1 + Math.floor(t * 5.4))) as 1 | 2 | 3 | 4 | 5;
-  const width = env === "mountain" ? 9.2 + rnd() * 1.3 : env === "forest" ? 9.8 + rnd() * 1.5 : 10.5 + rnd() * 2.6;
-  const BAR = width + 6;
-  const SEP = BAR * 2 + 12; // séparation minimale (m) entre deux portions éloignées du tracé
-
-  /* archétype : permutation propre à chaque bloc de 11 niveaux => deux niveaux voisins ne se ressemblent jamais */
-  const block = Math.floor((i - 8) / ARCHES.length);
-  const prng = mulberry(777 + block * 131);
-  const perm = ARCHES.slice();
-  for (let k = perm.length - 1; k > 0; k--) { const j = Math.floor(prng() * (k + 1)); [perm[k], perm[j]] = [perm[j], perm[k]]; }
-  const arche = perm[(i - 8) % ARCHES.length];
-  const nHair = t < 0.1 ? 0 : t < 0.35 ? 1 : t < 0.65 ? 2 : 3;
-  const target = 3300 + rnd() * 800 + t * 1500; // longueur de tour visée (m)
-  const shortcut = rnd() < 0.75;
-
-  let pts: Pt[] = [];
-  let ok = false;
-  for (let attempt = 0; attempt < 24 && !ok; attempt++) {
-    let cand: Pt[];
-    if (arche === "BLOB") cand = blobPoints(rnd, t, nHair, attempt % 12);
-    else {
-      const poly = polygonFor(arche, rnd);
-      const tight = 1 - Math.min(0.5, t * 0.6 + attempt * 0.0); // + le niveau monte, + les coins se resserrent
-      const rr = poly.round.map((k) => Math.max(0.06, k * (0.7 + 0.5 * tight)));
-      cand = roundPolygon(poly.v, rr, rnd, 14 + t * 14);
-    }
-    // miroir + rotation aléatoires
-    const ang = rnd() * Math.PI * 2;
-    const flip = rnd() < 0.5 ? -1 : 1;
-    const ca = Math.cos(ang), sa = Math.sin(ang);
-    cand = cand.map(([x, z]) => { const fx = x * flip; return [fx * ca - z * sa, fx * sa + z * ca] as Pt; });
-    // longueur brute puis mise à l'échelle sur la longueur visée
-    let len = 0;
-    for (let k = 0; k < cand.length; k++) len += Math.hypot(cand[(k + 1) % cand.length][0] - cand[k][0], cand[(k + 1) % cand.length][1] - cand[k][1]);
-    const S = target / len;
-    cand = cand.map(([x, z]) => [Math.round(x * S), Math.round(z * S)] as Pt);
-    // validation : portions éloignées (en abscisse curviligne) à plus de SEP l'une de l'autre
-    const dense: Pt[] = [];
-    for (let k = 0; k < cand.length; k++) {
-      const a = cand[k], b = cand[(k + 1) % cand.length];
-      const seg = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 12));
-      for (let e = 0; e < seg; e++) dense.push([a[0] + ((b[0] - a[0]) * e) / seg, a[1] + ((b[1] - a[1]) * e) / seg]);
-    }
-    const F = dense.length;
-    let good = true;
-    for (let p = 0; p < F && good; p++) {
-      for (let q = p + 1; q < F; q++) {
-        const gap = Math.min(q - p, F - (q - p));
-        if (gap < F * 0.1) continue;
-        if (Math.hypot(dense[p][0] - dense[q][0], dense[p][1] - dense[q][1]) < SEP) { good = false; break; }
-      }
-    }
-    pts = cand;
-    ok = good;
-  }
-  if (!ok) {
-    // repli : forme sinueuse douce, toujours valide
-    let cand = blobPoints(mulberry(9000 + i), 0.2, 0, 8);
-    let len = 0;
-    for (let k = 0; k < cand.length; k++) len += Math.hypot(cand[(k + 1) % cand.length][0] - cand[k][0], cand[(k + 1) % cand.length][1] - cand[k][1]);
-    const S = target / len;
-    cand = cand.map(([x, z]) => [Math.round(x * S), Math.round(z * S)] as Pt);
-    pts = cand;
-  }
-
-  const radars: TrackDef["radars"] = [{ at: 0.2 + rnd() * 0.25, limit: 110 + Math.floor(rnd() * 5) * 12 }];
-  if (t > 0.3) radars.push({ at: 0.62 + rnd() * 0.25, limit: 110 + Math.floor(rnd() * 5) * 12 });
-
-  const tunnels: { a: number; b: number }[] = [];
-  const nTun = env === "mountain" ? 2 : si >= 2 && rnd() < 0.5 ? 1 : 0;
-  for (let k = 0; k < nTun; k++) {
-    const len = 0.06 + rnd() * 0.05;
-    const a0 = ((k + 0.15 + rnd() * 0.5) / Math.max(1, nTun)) * 0.92 + 0.04;
-    tunnels.push({ a: a0, b: Math.min(0.98, a0 + len) });
-  }
-  const cliffs: { a: number; b: number; side: 1 | -1 | 0 }[] = [];
-  const nCl = env === "mountain" ? 3 : env === "coast" ? 1 : 0;
-  for (let k = 0; k < nCl; k++) {
-    const a0 = rnd();
-    cliffs.push({ a: a0, b: a0 + 0.1 + rnd() * 0.08, side: rnd() < 0.34 ? 0 : rnd() < 0.5 ? 1 : -1 });
-  }
-  let nth = 0;
-  for (let j = 8; j < i; j++) {
-    const sj = seriesOfLevel(j);
-    const ej: Env = sj === 9 ? (["mountain", "coast", "city", "desert", "forest"] as Env[])[j % 5] : SERIES[sj].env;
-    if (ej === env) nth++;
-  }
-  const names = NAMES[env];
-  const tr: TrackDef = {
-    id: `gen${i}`,
-    name: names[nth % names.length] + ROMAN[Math.floor(nth / names.length) % ROMAN.length],
-    style: ARCHE_LABEL[arche] + (tunnels.length ? " · TUNNEL" : ""),
-    difficulty, theme, env, scale: 1, width, pts, radars, autoStart: true, tunnels, cliffs, shortcut,
-  };
-  genCache.set(i, tr);
-  return tr;
-}
-
-/* un niveau boss tous les 10 niveaux (10, 20, ... 100) : duel contre 1 seul pilote */
 export const isBoss = (i: number): boolean => i % 10 === 9;
 export const BOSSES: { name: string; css: string; color: number }[] = [
   { name: "LE CADET", css: "#e8e2d0", color: 0xe8e2d0 }, { name: "MADAME VOLT", css: "#4aa3ff", color: 0x4aa3ff },
@@ -751,12 +431,8 @@ export const bossOf = (i: number) => BOSSES[Math.min(BOSSES.length - 1, Math.flo
 export function levelDef(i: number): LevelDef {
   /* les 8 premiers circuits dessinés à la main sont agrandis (plus longs, plus larges) et ont un raccourci dès le 4e ;
      9 niveaux de la carrière sont des circuits réels (Spa et Catalogne tracés d'après la géométrie réelle) */
-  const realIdx = REAL_LEVELS.indexOf(i);
-  const base: TrackDef = realIdx >= 0
-    ? REAL_TRACKS[realIdx]
-    : i < TRACKS.length
-    ? { ...TRACKS[i], scale: TRACKS[i].scale * 1.55, width: 10.5 + (i % 3) * 0.8, shortcut: i >= 3 }
-    : genTrack(i);
+  /* toutes les courses se deroulent sur les circuits GLB (les nouvelles maps) */
+  const base: TrackDef = REAL_TRACKS[i % REAL_TRACKS.length];
   /* multi-parcours : sur les grands circuits (≥ 4 km), chaque niveau du même circuit
      emprunte un tracé différent tracé sur la même map (déterministe par niveau) */
   const lay = base.layouts?.[i % base.layouts.length];

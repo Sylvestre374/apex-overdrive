@@ -813,7 +813,7 @@ export function createGame(container: HTMLElement, cb: Callbacks): GameAPI {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.5;
+  renderer.toneMappingExposure = 1.0;
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
@@ -3087,8 +3087,53 @@ export function createGame(container: HTMLElement, cb: Callbacks): GameAPI {
         m.userData.shared = true; // géométrie partagée : ne jamais la disposer par voiture
         const mat = m.material as THREE.MeshStandardMaterial;
         if (mat?.map) { mat.map.anisotropy = Math.max(MAX_ANISO, mat.map.anisotropy); mat.map.needsUpdate = true; }
+        // matériaux : certains GLB exportent des emissive à 1.0 qui éblouissent (voiture toute blanche)
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const sm of mats as THREE.MeshStandardMaterial[]) {
+          if (!sm?.emissive) continue;
+          sm.emissive.r = Math.min(sm.emissive.r, 0.4);
+          sm.emissive.g = Math.min(sm.emissive.g, 0.4);
+          sm.emissive.b = Math.min(sm.emissive.b, 0.4);
+        }
       }
     });
+    // roues détachées : certains GLB exportés placent des pneus hors de la carrosserie
+    // (pneu qui flotte devant le capot, roues restées sur la route) → on les recale aux 4 coins
+    g.updateMatrixWorld(true);
+    const size2 = new THREE.Vector3();
+    new THREE.Box3().setFromObject(g).getSize(size2);
+    const hl = Math.max(0.1, size2.z / 2);
+    const hw2 = Math.max(0.1, size2.x / 2);
+    const wheelNodes: THREE.Object3D[] = [];
+    g.traverse((o) => {
+      if (/tire|tyre|wheel|roue|jante/i.test(o.name) && !/steering|volant/i.test(o.name)) wheelNodes.push(o);
+    });
+    // ne garder que les nœuds les plus hauts (un parent et son enfant portent le même pneu)
+    const wheelSet = new Set(wheelNodes);
+    const topWheels = wheelNodes.filter((n) => {
+      let a = n.parent;
+      while (a) { if (wheelSet.has(a)) return false; a = a.parent; }
+      return true;
+    });
+    for (const n of topWheels) {
+      let hasMesh = false;
+      n.traverse((o) => { if ((o as THREE.Mesh).isMesh) hasMesh = true; });
+      if (!hasMesh) continue;
+      const nb = new THREE.Box3().setFromObject(n);
+      if (nb.isEmpty()) continue;
+      const cen = new THREE.Vector3();
+      nb.getCenter(cen);
+      const outside = Math.abs(cen.x) > hw2 * 1.04 || Math.abs(cen.z) > hl * 1.04 || cen.y > size2.y * 0.6;
+      if (!outside) continue; // roue bien placée : on ne touche à rien
+      const tx = (cen.x < 0 ? -1 : 1) * hw2 * 0.84;
+      const tz = (cen.z < 0 ? -1 : 1) * hl * 0.6;
+      const r = Math.max(0.18, (nb.max.y - nb.min.y) / 2);
+      const parent = n.parent;
+      if (!parent) continue;
+      const local = parent.worldToLocal(new THREE.Vector3(tx, r, tz));
+      n.position.copy(local);
+      n.updateMatrixWorld(true);
+    }
     return g;
   }
 

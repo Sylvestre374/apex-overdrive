@@ -14,5 +14,5 @@ const out = [];
   }
 })(root);
 out.unshift({ url: "./index.html", size: 1800000 }); // taille estimée, remplacée par la vraie lors du téléchargement
-writeFileSync(join(root, "assets.json"), JSON.stringify({ version: "apex-v1.23.2", assets: out }, null, 1));
+writeFileSync(join(root, "assets.json"), JSON.stringify({ version: "apex-v1.23.3", assets: out }, null, 1));
 console.log(`assets.json : ${out.length} fichiers`);
