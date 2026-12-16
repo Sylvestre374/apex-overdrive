@@ -3070,16 +3070,155 @@ export function createGame(container: HTMLElement, cb: Callbacks): GameAPI {
 
   function normalizeCarModel(src: THREE.Object3D): THREE.Group {
     const g = new THREE.Group();
-    const box = new THREE.Box3().setFromObject(src);
-    const size = new THREE.Vector3();
-    box.getSize(size);
-    const s = 5.0 / Math.max(0.01, size.z); // longueur cible ~ 5 m comme les autres voitures
-    src.scale.setScalar(s); // les GLB ont déjà le nez vers +Z : aligné avec l'axe de la piste
-    const box2 = new THREE.Box3().setFromObject(src);
+    g.add(src);
+    g.updateMatrixWorld(true);
+
+    /* certains GLB sont exportés couchés (longueur sur Y ou X, hauteur sur un autre axe)
+     * → on les remet à plat : longueur -> +Z, hauteur -> +Y. Le sens (roues en bas) est
+     * choisi en comparant la médiane des sommets : une voiture droite a sa matière
+     * (châssis + roues) plus près du sol que du toit. */
+    const measure = () => { const b = new THREE.Box3().setFromObject(g); const s = new THREE.Vector3(); b.getSize(s); return { box: b, size: s }; };
+    let m0 = measure();
+    const axisOf = (v: THREE.Vector3) => (v.x >= v.y && v.x >= v.z ? 0 : v.y >= v.z ? 1 : 2);
+    const iLong = axisOf(m0.size);
+    const iUp = m0.size.x <= m0.size.y && m0.size.x <= m0.size.z ? 0 : m0.size.y <= m0.size.z ? 1 : 2;
+    if ((iLong !== 2 || iUp !== 1) && iLong !== iUp) {
+      const medY = (q: THREE.Quaternion) => {
+        const ys: number[] = [];
+        const v = new THREE.Vector3();
+        g.updateMatrixWorld(true);
+        g.traverse((o) => {
+          const me = o as THREE.Mesh;
+          if (!me.isMesh || !me.geometry?.attributes?.position) return;
+          const pos = me.geometry.attributes.position as THREE.BufferAttribute;
+          const step = Math.max(1, Math.floor(pos.count / 150));
+          for (let i = 0; i < pos.count; i += step) {
+            v.fromBufferAttribute(pos, i).applyMatrix4(me.matrixWorld).applyQuaternion(q);
+            ys.push(v.y);
+          }
+        });
+        if (!ys.length) return 0;
+        ys.sort((a, b) => a - b);
+        const lo = ys[0], hi = ys[ys.length - 1];
+        return ys[Math.floor(ys.length / 2)] - (lo + hi) / 2;
+      };
+      let best: { q: THREE.Quaternion; score: number } | null = null;
+      for (const upSign of [1, -1] as const) {
+        const cols: (THREE.Vector3 | null)[] = [null, null, null];
+        cols[iLong] = new THREE.Vector3(0, 0, 1);
+        cols[iUp] = new THREE.Vector3(0, upSign, 0);
+        const iRem = [0, 1, 2].find((i) => i !== iLong && i !== iUp)!;
+        // Base DIRECTE (déterminant +1) : l'ordre du produit vectoriel dépend de la parité
+        // de la permutation (iRem, iLong, iUp). Un ordre fixe donne une matrice indirecte
+        // pour la moitié des cas → setFromRotationMatrix renvoie un quaternion invalide
+        // (voiture géante / carrosserie déformée).
+        const even = iLong === (iRem + 1) % 3 && iUp === (iRem + 2) % 3;
+        cols[iRem] = even
+          ? new THREE.Vector3().crossVectors(cols[iLong]!, cols[iUp]!).normalize()
+          : new THREE.Vector3().crossVectors(cols[iUp]!, cols[iLong]!).normalize();
+        const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(cols[0]!, cols[1]!, cols[2]!));
+        const score = medY(q);
+        if (!best || score < best.score) best = { q, score };
+      }
+      if (best) { src.quaternion.premultiply(best.q); g.updateMatrixWorld(true); m0 = measure(); }
+    }
+
+    /* roues détachées : certains GLB exportent des pneus loin de la carrosserie — ils ne
+     * doivent ni gonfler la bounding box (mauvaise échelle) ni rester éparpillés.
+     * On les exclut donc du calcul de la bbox « châssis » qui sert à tout le reste. */
+    const isWheelName = (name: string) => /tire|tyre|wheel|roue|jante/i.test(name) && !/steer|stwheel|volant/i.test(name);
+    const wheelNodes: THREE.Object3D[] = [];
+    g.traverse((o) => { if (isWheelName(o.name)) wheelNodes.push(o); });
+    const wheelSet = new Set(wheelNodes);
+    const topWheels = wheelNodes.filter((n) => {
+      let a = n.parent;
+      while (a) { if (wheelSet.has(a)) return false; a = a.parent; }
+      return true;
+    });
+    const underWheel = (o: THREE.Object3D): boolean => {
+      let a: THREE.Object3D | null = o;
+      while (a) { if (topWheels.includes(a)) return true; a = a.parent; }
+      return false;
+    };
+    const sampleBox = (opts?: { keepWheels?: boolean; skip?: (o: THREE.Object3D) => boolean; exact?: boolean }): THREE.Box3 => {
+      /* Par défaut : bbox exacte par mesh (geometry.boundingBox, tous les sommets) puis coins
+       * transformés — exact pour les rotations par permutation d'axes, conservateur sinon.
+       * exact: balayage complet des sommets (pose au sol précise : le point le plus bas réel
+       * est garanti trouvé). Par défaut les roues sont exclues (bbox « châssis ») ; la pose
+       * au sol utilise keepWheels pour que les roues bien placées touchent le sol. */
+      const keepWheels = opts?.keepWheels ?? false;
+      const skip = opts?.skip;
+      const exact = opts?.exact ?? false;
+      const b = new THREE.Box3();
+      const tmp = new THREE.Box3();
+      const v = new THREE.Vector3();
+      g.updateMatrixWorld(true);
+      g.traverse((o) => {
+        const me = o as THREE.Mesh;
+        if (!me.isMesh || (!keepWheels && underWheel(me)) || skip?.(me)) return;
+        const geo = me.geometry;
+        const pos = geo?.attributes?.position as THREE.BufferAttribute | undefined;
+        if (!pos) return;
+        if (exact && pos.count <= 300000) {
+          for (let i = 0; i < pos.count; i++) {
+            v.fromBufferAttribute(pos, i).applyMatrix4(me.matrixWorld);
+            b.expandByPoint(v);
+          }
+        } else {
+          if (!geo.boundingBox) geo.computeBoundingBox();
+          tmp.copy(geo.boundingBox!).applyMatrix4(me.matrixWorld);
+          b.union(tmp);
+        }
+      });
+      return b.isEmpty() ? new THREE.Box3().setFromObject(g) : b;
+    };
+    const sampleChassisBox = () => sampleBox();
+    const chassisBox = sampleChassisBox();
+    const sizeC = new THREE.Vector3();
+    chassisBox.getSize(sizeC);
+
+    /* échelle : longueur cible ~ 5 m comme les autres voitures (nez vers +Z), garde-fou largeur */
+    const s = Math.min(5.0 / Math.max(0.01, sizeC.z), 2.6 / Math.max(0.01, sizeC.x));
+    src.scale.multiplyScalar(s);
+    g.updateMatrixWorld(true);
+
+    /* roues égarées : détectées AVANT le centrage — leur écart au châssis est invariant en
+     * translation, et il faut les connaître pour qu'elles ne participent ni au centrage ni
+     * à la pose au sol (sinon la voiture est décentrée ou flotte au-dessus du sol). */
+    const strays: THREE.Object3D[] = [];
+    {
+      const boxC0 = sampleChassisBox();
+      const hw0 = Math.max(0.1, (boxC0.max.x - boxC0.min.x) / 2);
+      const hl0 = Math.max(0.1, (boxC0.max.z - boxC0.min.z) / 2);
+      const h0 = Math.max(0.1, boxC0.max.y);
+      const cx0 = (boxC0.min.x + boxC0.max.x) / 2;
+      const cz0 = (boxC0.min.z + boxC0.max.z) / 2;
+      for (const n of topWheels) {
+        let hasMesh = false;
+        n.traverse((o) => { if ((o as THREE.Mesh).isMesh) hasMesh = true; });
+        if (!hasMesh) continue;
+        const nb = new THREE.Box3().setFromObject(n);
+        if (nb.isEmpty()) continue;
+        const cen = new THREE.Vector3();
+        nb.getCenter(cen);
+        const outside = Math.abs(cen.x - cx0) > hw0 * 1.06 || Math.abs(cen.z - cz0) > hl0 * 1.06 || cen.y > h0 * 0.85;
+        if (outside) strays.push(n);
+      }
+    }
+    const underStray = (o: THREE.Object3D): boolean => {
+      let a: THREE.Object3D | null = o;
+      while (a) { if (strays.includes(a)) return true; a = a.parent; }
+      return false;
+    };
+
+    /* centré, roues au sol (hors roues égarées) — balayage exact pour le point le plus bas */
+    const box2 = sampleBox({ keepWheels: true, skip: underStray, exact: true });
     const c = new THREE.Vector3();
     box2.getCenter(c);
-    src.position.set(-c.x, -box2.min.y, -c.z); // centré, roues au sol
-    g.add(src);
+    src.position.x -= c.x;
+    src.position.y -= box2.min.y;
+    src.position.z -= c.z;
+    g.updateMatrixWorld(true);
     g.traverse((o) => {
       const m = o as THREE.Mesh;
       if (m.isMesh) {
@@ -3097,41 +3236,28 @@ export function createGame(container: HTMLElement, cb: Callbacks): GameAPI {
         }
       }
     });
-    // roues détachées : certains GLB exportés placent des pneus hors de la carrosserie
-    // (pneu qui flotte devant le capot, roues restées sur la route) → on les recale aux 4 coins
-    g.updateMatrixWorld(true);
-    const size2 = new THREE.Vector3();
-    new THREE.Box3().setFromObject(g).getSize(size2);
-    const hl = Math.max(0.1, size2.z / 2);
-    const hw2 = Math.max(0.1, size2.x / 2);
-    const wheelNodes: THREE.Object3D[] = [];
-    g.traverse((o) => {
-      if (/tire|tyre|wheel|roue|jante/i.test(o.name) && !/steering|volant/i.test(o.name)) wheelNodes.push(o);
-    });
-    // ne garder que les nœuds les plus hauts (un parent et son enfant portent le même pneu)
-    const wheelSet = new Set(wheelNodes);
-    const topWheels = wheelNodes.filter((n) => {
-      let a = n.parent;
-      while (a) { if (wheelSet.has(a)) return false; a = a.parent; }
-      return true;
-    });
-    for (const n of topWheels) {
-      let hasMesh = false;
-      n.traverse((o) => { if ((o as THREE.Mesh).isMesh) hasMesh = true; });
-      if (!hasMesh) continue;
+
+    /* roues égarées : recalees aux quatre coins du châssis (roue au sol, dans l'aile).
+     * On déplace le nœud pour amener le CENTRE de sa bbox sur la cible : robuste même si
+     * l'origine du nœud n'est pas au moyeu. */
+    const boxC = sampleChassisBox();
+    const hwC = Math.max(0.1, (boxC.max.x - boxC.min.x) / 2);
+    const hlC = Math.max(0.1, (boxC.max.z - boxC.min.z) / 2);
+    const cx = (boxC.min.x + boxC.max.x) / 2;
+    const cz = (boxC.min.z + boxC.max.z) / 2;
+    for (const n of strays) {
       const nb = new THREE.Box3().setFromObject(n);
       if (nb.isEmpty()) continue;
       const cen = new THREE.Vector3();
       nb.getCenter(cen);
-      const outside = Math.abs(cen.x) > hw2 * 1.04 || Math.abs(cen.z) > hl * 1.04 || cen.y > size2.y * 0.6;
-      if (!outside) continue; // roue bien placée : on ne touche à rien
-      const tx = (cen.x < 0 ? -1 : 1) * hw2 * 0.84;
-      const tz = (cen.z < 0 ? -1 : 1) * hl * 0.6;
       const r = Math.max(0.18, (nb.max.y - nb.min.y) / 2);
+      const tx = cx + (cen.x < cx ? -1 : 1) * Math.min(hwC - r * 0.85, hwC * 0.92);
+      const tz = cz + (cen.z < cz ? -1 : 1) * hlC * 0.62;
       const parent = n.parent;
       if (!parent) continue;
       const local = parent.worldToLocal(new THREE.Vector3(tx, r, tz));
-      n.position.copy(local);
+      const localCen = parent.worldToLocal(cen.clone());
+      n.position.add(local.sub(localCen));
       n.updateMatrixWorld(true);
     }
     return g;
