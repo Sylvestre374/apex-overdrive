@@ -9,7 +9,7 @@ import {
 } from "./game/data";
 import { tr } from "./i18n";
 import { Gyro } from "./gyro";
-import { CarSide, Coach, CountUp, DailyWindow, Hand, Icon, PassingCars, RoadGlyph, SettingsWindow, Star, TurnSign, fmt, type CoachPose } from "./ui/parts";
+import { CarSide, Coach, CountUp, DailyWindow, Hand, Icon, RoadGlyph, SettingsWindow, Star, TurnSign, fmt, type CoachPose } from "./ui/parts";
 import "./ui/screens.css";
 
 interface InstallPromptEvent extends Event {
@@ -101,6 +101,7 @@ export default function App() {
   const tutRaceRef = useRef({ step: 0, last: 0 });
   const [isTouch] = useState(() => typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0));
   const [load, setLoad] = useState<{ label: string; cinematic: boolean } | null>(null);
+  const cineVideoRef = useRef<HTMLVideoElement | null>(null);
   const loaderBarRef = useRef<HTMLElement | null>(null);
   const loaderCarRef = useRef<HTMLElement | null>(null);
   const loaderPctRef = useRef<HTMLElement | null>(null);
@@ -136,6 +137,29 @@ export default function App() {
       attempt();
     });
   }, []);
+
+  /* son de la vidéo d'intro : on tente le démutage direct (OK si un geste a déjà eu lieu),
+   * sinon on attend la première interaction (l'autoplay avec son est bloqué sans geste) */
+  useEffect(() => {
+    if (!load?.cinematic) return;
+    const v = cineVideoRef.current;
+    if (!v) return;
+    const unmute = () => {
+      if (!v.muted) return;
+      v.muted = false;
+      const p = v.play();
+      if (p) p.catch(() => { v.muted = true; });
+    };
+    unmute();
+    if (!v.muted) return;
+    const unlock = () => { unmute(); };
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, [load?.label, load?.cinematic]);
 
   const runLoader = (label: string, done: () => void, cinematic = false) => {
     setLoad({ label, cinematic });
@@ -626,12 +650,11 @@ export default function App() {
 
         {(phase === "loading" || (load && load.cinematic)) && (
           <div className="loader cinematic">
-            <video className="cine-video" src="./video/intro.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+            <video className="cine-video" src="./video/intro.mp4" ref={cineVideoRef} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
             <i className="cine-scrim" aria-hidden="true" />
             <i className="cine-bar top" aria-hidden="true" />
             <i className="cine-bar bottom" aria-hidden="true" />
             <i className="cine-streaks" aria-hidden="true" />
-            <PassingCars loop />
             <div className="cine-brand" aria-hidden="true"><b>APEX</b><span>OVERDRIVE</span></div>
             <div className="loader-dock">
               <div className="loader-title">
