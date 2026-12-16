@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   web:
@@ -24,6 +26,23 @@ jobs:
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with: { name: apex-web, path: dist }
+
+  # publication du jeu sur GitHub Pages : https://sylvestre374.github.io/apex-overdrive/
+  # (URL stable pour installer le jeu en PWA sur iPhone, sans Store ni publication)
+  pages:
+    needs: web
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apex-web, path: dist }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: deployment
+        uses: actions/deploy-pages@v4
 
   windows:
     runs-on: windows-latest
