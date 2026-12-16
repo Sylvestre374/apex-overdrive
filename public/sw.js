@@ -1,10 +1,10 @@
-/* APEX OVERDRIVE — service worker (mode hors ligne complet)
- * - Au premier lancement, l'application télécharge TOUTES les données (voir assets.json) dans ce cache.
- * - Ensuite le jeu démarre et tourne sans aucune connexion.
- * - navigation : réseau d'abord (avec délai court) puis cache ; une réponse en erreur n'écrase jamais le cache.
- * - ressources : cache d'abord. Les lectures audio (en-tête Range) sont servies en 206 depuis le cache.
- * Pour forcer une mise à jour chez tous les joueurs, changez VERSION (ici ET dans src/offline.ts + scripts/gen-assets.mjs). */
-const VERSION = "apex-v1.23.3";
+﻿/* APEX OVERDRIVE â€” service worker (mode hors ligne complet)
+ * - Au premier lancement, l'application tÃ©lÃ©charge TOUTES les donnÃ©es (voir assets.json) dans ce cache.
+ * - Ensuite le jeu dÃ©marre et tourne sans aucune connexion.
+ * - navigation : rÃ©seau d'abord (avec dÃ©lai court) puis cache ; une rÃ©ponse en erreur n'Ã©crase jamais le cache.
+ * - ressources : cache d'abord. Les lectures audio (en-tÃªte Range) sont servies en 206 depuis le cache.
+ * Pour forcer une mise Ã  jour chez tous les joueurs, changez VERSION (ici ET dans src/offline.ts + scripts/gen-assets.mjs). */
+const VERSION = "apex-v1.23.4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -56,7 +56,7 @@ self.addEventListener("fetch", (event) => {
           return res;
         } catch {
           const fallback = (await cache.match("./index.html")) || Response.error();
-          /* le réseau est lent : on sert le cache tout en le rafraîchissant en arrière-plan */
+          /* le rÃ©seau est lent : on sert le cache tout en le rafraÃ®chissant en arriÃ¨re-plan */
           fetch(req).then((res) => { if (res && res.ok) cache.put("./index.html", res.clone()); }).catch(() => {});
           return fallback;
         }

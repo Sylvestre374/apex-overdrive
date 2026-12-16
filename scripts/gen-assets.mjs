@@ -1,4 +1,4 @@
-// Génère public/assets.json : liste des fichiers à télécharger au premier lancement (mode hors ligne).
+﻿// GÃ©nÃ¨re public/assets.json : liste des fichiers Ã  tÃ©lÃ©charger au premier lancement (mode hors ligne).
 import { readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,6 @@ const out = [];
     else if (!skip.has(name)) out.push({ url: "./" + relative(root, full).split("\\").join("/"), size: statSync(full).size });
   }
 })(root);
-out.unshift({ url: "./index.html", size: 1800000 }); // taille estimée, remplacée par la vraie lors du téléchargement
-writeFileSync(join(root, "assets.json"), JSON.stringify({ version: "apex-v1.23.3", assets: out }, null, 1));
+out.unshift({ url: "./index.html", size: 1800000 }); // taille estimÃ©e, remplacÃ©e par la vraie lors du tÃ©lÃ©chargement
+writeFileSync(join(root, "assets.json"), JSON.stringify({ version: "apex-v1.23.4", assets: out }, null, 1));
 console.log(`assets.json : ${out.length} fichiers`);

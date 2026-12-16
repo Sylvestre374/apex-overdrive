@@ -1,13 +1,13 @@
-/* Installation des données du jeu en local (mode hors ligne).
- * Au premier lancement : télécharge chaque fichier de assets.json dans le cache du service worker,
- * en rapportant une progression réelle (octets). Les lancements suivants n'ont plus besoin de réseau. */
+﻿/* Installation des donnÃ©es du jeu en local (mode hors ligne).
+ * Au premier lancement : tÃ©lÃ©charge chaque fichier de assets.json dans le cache du service worker,
+ * en rapportant une progression rÃ©elle (octets). Les lancements suivants n'ont plus besoin de rÃ©seau. */
 
-export const CACHE_NAME = "apex-v1.23.3"; // doit correspondre à VERSION dans public/sw.js
+export const CACHE_NAME = "apex-v1.23.4"; // doit correspondre Ã  VERSION dans public/sw.js
 const FLAG = "apex.data." + CACHE_NAME;
 
 type Manifest = { version: string; assets: { url: string; size: number }[] };
 
-/** true si le jeu est déjà embarqué (application native / fichier local) : rien à télécharger */
+/** true si le jeu est dÃ©jÃ  embarquÃ© (application native / fichier local) : rien Ã  tÃ©lÃ©charger */
 export function isEmbedded(): boolean {
   return "Capacitor" in window || location.protocol === "file:" || !("caches" in window) || !("serviceWorker" in navigator);
 }
@@ -22,7 +22,7 @@ export async function isDataInstalled(): Promise<boolean> {
   }
 }
 
-/** télécharge tout ; renvoie true si OK. onProgress(0..1, fichier) */
+/** tÃ©lÃ©charge tout ; renvoie true si OK. onProgress(0..1, fichier) */
 export async function installData(onProgress: (p: number, label: string) => void): Promise<boolean> {
   if (isEmbedded()) { onProgress(1, ""); return true; }
   try {
@@ -59,11 +59,11 @@ export async function installData(onProgress: (p: number, label: string) => void
     onProgress(1, "");
     return true;
   } catch {
-    return false; // pas de réseau : on réessaiera au prochain lancement
+    return false; // pas de rÃ©seau : on rÃ©essaiera au prochain lancement
   }
 }
 
-/** espace occupé par les données locales, pour l'affichage */
+/** espace occupÃ© par les donnÃ©es locales, pour l'affichage */
 export async function dataSizeMB(): Promise<number> {
   try {
     const m = (await (await fetch("./assets.json")).json()) as Manifest;
