@@ -4,7 +4,7 @@
  * - navigation : rÃ©seau d'abord (avec dÃ©lai court) puis cache ; une rÃ©ponse en erreur n'Ã©crase jamais le cache.
  * - ressources : cache d'abord. Les lectures audio (en-tÃªte Range) sont servies en 206 depuis le cache.
  * Pour forcer une mise Ã  jour chez tous les joueurs, changez VERSION (ici ET dans src/offline.ts + scripts/gen-assets.mjs). */
-const VERSION = "apex-v1.23.5";
+const VERSION = "apex-v1.23.6";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {

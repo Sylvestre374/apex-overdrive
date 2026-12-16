@@ -9,7 +9,7 @@ import {
 } from "./game/data";
 import { tr } from "./i18n";
 import { Gyro } from "./gyro";
-import { CarSide, Coach, CountUp, DailyWindow, Hand, Icon, RoadGlyph, SettingsWindow, Star, TurnSign, fmt, type CoachPose } from "./ui/parts";
+import { Coach, CountUp, DailyWindow, Hand, Icon, RoadGlyph, SettingsWindow, Star, TurnSign, fmt, type CoachPose } from "./ui/parts";
 import "./ui/screens.css";
 
 interface InstallPromptEvent extends Event {
@@ -667,7 +667,6 @@ export default function App() {
               </div>
               <div className="loader-road">
                 <i ref={loaderBarRef} />
-                <em ref={loaderCarRef}><CarSide /></em>
               </div>
             </div>
           </div>
@@ -698,7 +697,7 @@ export default function App() {
             </div>
             <div className="rl-dock">
               <strong className="rl-bigpct" ref={loaderPctRef}>0 %</strong>
-              <div className="rl-road"><i ref={loaderBarRef} /><em ref={loaderCarRef}><CarSide /></em></div>
+              <div className="rl-road"><i ref={loaderBarRef} /></div>
             </div>
           </div>
         )}

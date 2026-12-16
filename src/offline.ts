@@ -2,7 +2,7 @@
  * Au premier lancement : tÃ©lÃ©charge chaque fichier de assets.json dans le cache du service worker,
  * en rapportant une progression rÃ©elle (octets). Les lancements suivants n'ont plus besoin de rÃ©seau. */
 
-export const CACHE_NAME = "apex-v1.23.5"; // doit correspondre Ã  VERSION dans public/sw.js
+export const CACHE_NAME = "apex-v1.23.6"; // doit correspondre Ã  VERSION dans public/sw.js
 const FLAG = "apex.data." + CACHE_NAME;
 
 type Manifest = { version: string; assets: { url: string; size: number }[] };
